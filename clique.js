@@ -24,7 +24,7 @@
       return candidatas.length===1 ? candidatas[0] : null;
     }
 
-    // Use a própria linha do sistema para devolver a data à pesquisa.
+    // Use a própria linha do G-MUS para devolver a data à pesquisa.
     let atualizacaoAgendada=false;
     function atualizar(){
       if(atualizacaoAgendada) return;
@@ -33,7 +33,7 @@
       const cancelar=ev=>{if(ev.isTrusted) cancelado=true};
       for(const tipo of ['pointerdown','keydown','change','pagehide'])
         window.addEventListener(tipo,cancelar,true);
-      // Dê tempo para o retorno assíncrono do sistema antes do F5.
+      // Dê tempo para o retorno assíncrono do G-MUS antes do F5.
       setTimeout(()=>{
         for(const tipo of ['pointerdown','keydown','change','pagehide'])
           window.removeEventListener(tipo,cancelar,true);

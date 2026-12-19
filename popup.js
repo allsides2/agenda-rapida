@@ -33,7 +33,7 @@ async function openDates(id,shift=''){
     window.close();
   } catch {
     opening=false;
-    statusLine.textContent='Não foi possível abrir o sistema. Tente novamente.';
+    statusLine.textContent='Não foi possível abrir o G-MUS. Tente novamente.';
   }
 }
 function render(){

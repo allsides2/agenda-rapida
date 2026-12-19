@@ -1,4 +1,4 @@
-// Apenas no painel criado pela extensão. O sistema pode guardar a referência
+// Apenas no painel criado pela extensão. O G-MUS pode guardar a referência
 // à pesquisa durante a inicialização, antes do evento load do iframe.
 (() => {
   if(window===top || parent!==top) return;

@@ -65,7 +65,7 @@
       if(!unit) return waitFor('Não consegui confirmar a UPS Destino 22. Profissionais encontrados: '+count+'.');
       if(!p || !count || p.disabled){
         const reason=!p?'campo Profissional ausente':!count?'lista ainda vazia':'campo Profissional desativado';
-        const waiting=waitFor('Unidade 22 confirmada. Aguardando o sistema ('+reason+').');
+        const waiting=waitFor('Unidade 22 confirmada. Aguardando o G-MUS ('+reason+').');
         if(!refreshed && Date.now()-since>3500 && !unit.disabled && !count){
           refreshed=true;
           select(unit,unit.value);
@@ -81,7 +81,7 @@
       stop();
       console.warn('Agenda Rápida — '+text);
     }
-    // O sistema pode substituir o select e repopular as opções mais de uma vez.
+    // O G-MUS pode substituir o select e repopular as opções mais de uma vez.
     let field, target, snapshot, stableSince, attempts=0, confirmedSince=0;
     function reset(){
       field=target=null;
@@ -132,10 +132,10 @@
       const p=get('profissional');
       const option=result.items && [...p.options].find(o=>valid(o) && o.value.trim()===id);
       if(now>deadline)
-        return warn(result.message || (option?'A seleção não estabilizou. Confira o profissional no sistema.':'Profissional indisponível para Acolhimento nesta unidade.'));
+        return warn(result.message || (option?'A seleção não estabilizou. Confira o profissional no G-MUS.':'Profissional indisponível para Acolhimento nesta unidade.'));
       if(!option) return reset();
       if(!norm(option.text).includes(norm(member[1].split(' ').at(-1))))
-        return warn('O nome no sistema mudou. Confira o profissional manualmente.');
+        return warn('O nome no G-MUS mudou. Confira o profissional manualmente.');
 
       const key=JSON.stringify(result.items);
       if(field!==p || target!==option || snapshot!==key){
@@ -148,7 +148,7 @@
       }
       if(now-stableSince<1100) return;
       if(p.selectedOptions[0]!==option || !attempts){
-        if(attempts>=3) return warn('O sistema redefiniu a seleção. Escolha o profissional manualmente.');
+        if(attempts>=3) return warn('O G-MUS redefiniu a seleção. Escolha o profissional manualmente.');
         attempts++;
         confirmedSince=0;
         stableSince=now;
@@ -170,13 +170,13 @@
       if(unhandled) btn.click();
       if(blocked && ready() && get('profissional')?.value.trim()===id){
         chrome.runtime.sendMessage({action:'datas',id}).then(ok=>{
-          if(!ok) warn('Abra Agendas Possíveis pelo botão do sistema.');
+          if(!ok) warn('Abra Agendas Possíveis pelo botão do G-MUS.');
         }).catch(()=>warn('Confira se a extensão está ativa.'));
       }
     }
     const timer=setInterval(()=>{
       try { tick() }
-      catch { warn('Confira os campos da agenda no sistema.') }
+      catch { warn('Confira os campos da agenda no G-MUS.') }
     },150);
     return true;
   }
