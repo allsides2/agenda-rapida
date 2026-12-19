@@ -1,0 +1,11 @@
+{
+  "origem": "https://agenda.example.org",
+  "pasta": "/sistema/agenda/",
+  "unidade": "10",
+  "nome": "Unidade Exemplo",
+  "servico": "100",
+  "equipe": [
+    ["101", "Ana Exemplo"],
+    ["102", "Bruno Exemplo"]
+  ]
+}
