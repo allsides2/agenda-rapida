@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Agenda Rápida — Configuração",
+  "version": "1.4.4",
+  "icons": {
+    "16": "src/16.png",
+    "48": "src/48.png",
+    "128": "src/128.png"
+  },
+  "action": {
+    "default_title": "Configurar Agenda Rápida"
+  },
+  "background": {
+    "service_worker": "iniciar.js"
+  },
+  "options_page": "configurar.html"
+}

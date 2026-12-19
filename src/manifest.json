@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "permissions": ["activeTab"],
   "name": "Agenda Rápida",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "description": "Consulte a agenda de um profissional por data ou turno.",
   "icons": {
     "16": "16.png",

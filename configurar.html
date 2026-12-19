@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><title>Configurar Agenda Rápida</title>
+<style>
+body{max-width:640px;margin:7vh auto;padding:0 24px;font:16px/1.55 system-ui;color:#163344}
+header{display:flex;gap:12px;align-items:center;color:#006953;font-weight:bold}
+h1{letter-spacing:-1px;margin-bottom:0}
+textarea{width:100%;box-sizing:border-box;border:1px solid #afc8c7;border-radius:12px;background:#f6faf9;padding:16px;font:15px/1.55 monospace}
+button{border:none;border-radius:9px;padding:13px 20px;color:white;background:#006953;cursor:pointer;font:inherit;font-weight:bold;margin-top:14px}
+button:disabled{opacity:.6}#status{font-weight:600}
+</style>
+<header><img width="36" alt="" src="src/48.png">Agenda Rápida</header>
+<h1>Configure sua equipe</h1>
+<p>Substitua os exemplos pelos dados da sua unidade. Use a origem HTTPS sem barra final, a pasta da agenda com barras nos dois lados e os códigos entre aspas. Não inclua senhas ou dados de pacientes.</p>
+<textarea aria-label="Configuração local em JSON" spellcheck="false" rows="13"></textarea>
+<button disabled>Gerar extensão em pasta vazia</button>
+<p id="status" role="status">Os arquivos são gerados no seu computador.</p>
+<script type="module" src="configurar.mjs"></script></html>
