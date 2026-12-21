@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Agenda Rápida</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main id="list" aria-label="Equipe"></main>
+  <footer role="alert"></footer>
+  <script src="equipe.js"></script>
+  <dialog aria-labelledby="person">
+    <form>
+      <strong>SETORES DO ACOLHIMENTO</strong>
+      <h1 id="person"></h1>
+      <p>Marque um ou mais setores. Sem horário, a etiqueta fica sempre visível. Os horários se repetem diariamente, no horário de Brasília.</p>
+      <article></article>
+      <nav><button type="button" id="cancel">Cancelar</button><button type="submit">Salvar</button></nav>
+    </form>
+  </dialog>
+  <script src="setores.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
