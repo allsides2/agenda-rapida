@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "permissions": [
+    "activeTab"
+  ],
+  "name": "Agenda Rápida",
+  "version": "1.9.3",
+  "description": "Consulte a agenda de um profissional por data ou turno.",
+  "icons": {
+    "16": "16.png",
+    "48": "48.png",
+    "128": "128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Abrir Agenda Rápida"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://smspalhoca.g-mus.com.br/gemusphp/agenda/pesq_agendados.php*"
+      ],
+      "world": "MAIN",
+      "js": [
+        "clique.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://smspalhoca.g-mus.com.br/gemusphp/agenda/pesq_agendados.php*"
+      ],
+      "js": [
+        "equipe.js",
+        "agenda.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://smspalhoca.g-mus.com.br/agenda/consultaagenda/agendaspossiveis/id_sforma/1090/id_upsorig/22/id_profissional/*",
+        "https://smspalhoca.g-mus.com.br/agenda/consultaagenda/agendaspossiveis/id_sforma/1210/id_upsorig/22/id_profissional/*",
+        "https://smspalhoca.g-mus.com.br/agenda/consultaagenda/agendaspossiveis/id_sforma/1012/id_upsorig/22/id_profissional/*",
+        "https://smspalhoca.g-mus.com.br/agenda/consultaagenda/agendaspossiveis/id_sforma/2010/id_upsorig/22/id_profissional/*"
+      ],
+      "world": "MAIN",
+      "all_frames": true,
+      "js": [
+        "retorno.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "background": {
+    "service_worker": "janela.js"
+  }
+}
