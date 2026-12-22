@@ -1,0 +1,70 @@
+* { box-sizing:border-box }
+body { width:470px; margin:0; color:#203042; background:white; font:14px/1.3 system-ui,sans-serif }
+main { padding:8px 16px }
+[data-servico="1090"] { --ink:#087343; --tint:#e4f7ed }
+[data-servico="1210"] { --ink:#1856b3; --tint:#e8f1ff }
+[data-servico="1012"] { --ink:#bb2535; --tint:#ffecee }
+[data-servico="2010"] { --ink:#825900; --tint:#ffed96 }
+[data-servico="2010"] h2::before { background:#f6c400 }
+section + section { margin-top:6px }
+h2 { display:flex; align-items:center; gap:9px; margin:0 0 2px; height:24px;
+  font-size:13px; font-weight:750; color:var(--ink) }
+h2::before { content:""; width:4px; height:15px; background:currentColor; border-radius:4px }
+h2::after { content:""; flex:1; height:1px; background:var(--tint) }
+section div { display:flex; align-items:center; height:37px; gap:6px }
+button { border:0; cursor:pointer; font:inherit; border-radius:8px }
+.name { display:flex; align-items:center; gap:10px; flex:1; text-align:left;
+  background:transparent; color:inherit; padding:4px 2px; font-weight:550 }
+b,.shift { display:grid; place-items:center; background:var(--tint); color:var(--ink); font-weight:700 }
+b { flex:none; width:29px; height:29px; border-radius:50%; font-size:11px }
+.shift { width:36px; height:32px; font-size:13px }
+.name:hover { color:var(--ink); background:var(--tint) }
+.shift:hover,.name:hover b { color:white; background:var(--ink) }
+button:focus-visible { outline:2px solid var(--ink); outline-offset:1px }
+footer:not(:empty) { padding:0 16px 10px; color:#a02030 }
+body { width:500px }
+[data-servico="1090"] div {
+  display:grid; grid-template-columns:1fr auto auto; grid-template-rows:22px 21px;
+  height:44px; gap:0 6px; align-content:center;
+}
+[data-servico="1090"] .name { padding:1px 2px; font-size:13px }
+[data-servico="1090"] .shift { grid-row:1/3 }
+[data-servico="1090"] .M { grid-column:2 }
+[data-servico="1090"] .V { grid-column:3 }
+.tags { grid-column:1; grid-row:2; display:flex; align-items:center; justify-self:start;
+  gap:4px; background:white; color:#467266; font:600 11px system-ui; padding:1px 2px; min-height:20px }
+.tags:hover { background:#edf5f1; outline:1px dashed #639485 }
+.tags span { padding:2px 6px; border-radius:5px; font-size:11px; background:#dcf7ec; color:#076448 }
+.tags [data-index="1"] { background:#ffefd3; color:#85450c }
+.tags [data-index="2"] { background:#e1efff; color:#184e9d }
+.tags [data-index="3"] { background:#eee7ff; color:#6332a0 }
+.tags [data-index="4"] { background:#ffe4ee; color:#93204d }
+dialog { width:450px; border:0; border-radius:16px; padding:22px; color:inherit; --ink:#087343 }
+dialog::backdrop { background:#102f3c66 }
+strong { font-size:11px; letter-spacing:1px; color:var(--ink) }
+h1 { font-size:19px; margin:6px 0 }
+p { font-size:13px; line-height:1.5; color:#516174 }
+article div, label, nav { display:flex; align-items:center; gap:8px }
+article div { border-top:1px solid #ebeff1; padding:10px 0; font-size:13px }
+label { flex:1; cursor:pointer; font-weight:600 }
+input { accent-color:var(--ink) }
+input[type=time] { font:13px system-ui; padding:5px; border:1px solid #cddbd5; border-radius:6px }
+input:disabled { opacity:.45 }
+nav { justify-content:flex-end; margin-top:14px }
+nav button { padding:9px 18px; background:#eef3f2; color:inherit }
+nav button[type=submit] { background:var(--ink); color:white }
+
+/* Ligue visualmente o turno ao nome sem deslocar os botões. */
+section > div:has(.shift:hover),
+main:not(:has(.shift:hover)) section > div:has(.shift:focus-visible) {
+  background:var(--tint);
+  border-radius:8px;
+  box-shadow:-5px 0 var(--tint), -8px 0 var(--ink), 5px 0 var(--tint);
+  & .name { color:var(--ink); font-weight:750 }
+  & .tags, & b { background:transparent }
+  & .shift:not(:hover):not(:focus-visible) { background:white }
+}
+main:not(:has(.shift:hover)) .shift:focus-visible {
+  background:var(--ink);
+  color:white;
+}

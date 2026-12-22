@@ -1,0 +1,41 @@
+AGENDA RÁPIDA • PALHOÇA
+Acolhimento (1090), Consulta de Enfermagem (1210), Consulta Médico ESF (1012) e Atendimento Odontológico (2010) — Centro de Saúde Rio Grande (22)
+
+1. Extraia o ZIP. Use Firefox 128 ou superior.
+2. Abra about:debugging#/runtime/this-firefox no Firefox.
+3. Clique em Carregar extensão temporária e selecione manifest.json.
+4. Permita acesso ao site da agenda e recarregue a página. O Firefox remove a extensão ao reiniciar. As etiquetas locais podem ser perdidas. Para instalação permanente é necessária assinatura da Mozilla.
+5. Entre no G-MUS de Palhoça normalmente. Clique no ícone verde da extensão.
+6. M busca manhã e V busca tarde. Prioriza hoje (horário de Brasília) e, se faltar o turno, escolhe a data futura mais próxima para esse turno.
+   Clique no nome para consultar a lista de datas manualmente.
+   Após o F5 automático de M ou V, Acolhimento abre Espera na mesma aba.
+   Enfermagem, Medicina e Odontologia permanecem em Agendados.
+
+Em qualquer página de /gemusphp/agenda/ do G-MUS de Palhoça, a extensão
+usa a mesma aba e volta à pesquisa, inclusive em Cancelados e Atendidos.
+Em outras páginas, abre uma nova aba para a pesquisa.
+
+A cada escolha, o atalho clica em Nova Agenda e aguarda a limpeza dos campos.
+Se a pesquisa já estiver vazia e o botão indisponível, continua diretamente.
+Em M ou V, a pesquisa é atualizada uma vez se a lista fechar ou se a mensagem
+Processando permanecer visível por um segundo após a seleção automática.
+
+Se a opção faltar ou o turno, a unidade, a especialidade ou o profissional
+não coincidirem, a lista fica aberta para escolha manual.
+O atalho não confirma consultas ou vagas.
+
+Os atalhos M e V abrem a lista na própria página. Se o site bloquear o painel,
+clique em Agendas Possíveis para abrir a janela do sistema.
+Se aparecer a tela de login, entre no sistema e clique novamente na extensão.
+Se o profissional não estiver na lista do G-MUS, confira a unidade e a sessão.
+Se o computador for gerenciado e a instalação estiver bloqueada, consulte a TI.
+
+O atalho só atua na pesquisa de agendas iniciada pelo ícone. A equipe fixa fica em equipe.js.
+A extensão não salva senhas ou dados de pacientes
+e não envia informações a terceiros. Não marca consultas.
+
+Em Acolhimento, clique em + Setor ou nas etiquetas para editar.
+Marque quantos setores quiser e clique em Salvar. Para remover, desmarque.
+Deixe os dois horários vazios para manter a etiqueta sempre visível.
+Intervalos se repetem diariamente no horário de Brasília, até o minuto final
+(exclusivo). As escolhas ficam neste perfil do Firefox, sem alterar o sistema.
